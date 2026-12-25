@@ -106,6 +106,12 @@ def evaluate_product(product: dict) -> tuple[str, str]:
     return "unknown", f"Unrecognized Costco stock status: {stock_status or 'missing'}"
 
 
+def should_send_notification(status: str, state: dict) -> bool:
+    if status == "unavailable":
+        state["notified_available"] = False
+    return status == "available" and not state.get("notified_available", False)
+
+
 def read_json(path: Path, default: dict) -> dict:
     try:
         with path.open(encoding="utf-8") as source:
@@ -180,9 +186,7 @@ def check() -> dict:
         record["message"] = str(error) if isinstance(error, MonitorError) else f"Costco returned HTTP {error.code}"
 
     state = read_json(PRIVATE_STATE, {"notified_available": False})
-    if record["status"] != "available":
-        state["notified_available"] = False
-    elif not state.get("notified_available", False):
+    if should_send_notification(record["status"], state):
         if all(os.environ.get(key) for key in ("SMTP_HOST", "SMTP_USERNAME", "SMTP_PASSWORD", "NOTIFY_EMAIL")):
             try:
                 send_notification(record)

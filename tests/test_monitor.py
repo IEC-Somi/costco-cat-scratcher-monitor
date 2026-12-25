@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.monitor import evaluate_product
+from scripts.monitor import evaluate_product, should_send_notification
 
 
 class EvaluateProductTests(unittest.TestCase):
@@ -38,6 +38,23 @@ class EvaluateProductTests(unittest.TestCase):
             )[0],
             "unavailable",
         )
+
+    def test_notification_is_sent_once_for_repeated_available_checks(self):
+        state = {"notified_available": False}
+        self.assertTrue(should_send_notification("available", state))
+        state["notified_available"] = True
+        self.assertFalse(should_send_notification("available", state))
+
+    def test_unknown_check_does_not_rearm_an_existing_alert(self):
+        state = {"notified_available": True}
+        self.assertFalse(should_send_notification("unknown", state))
+        self.assertTrue(state["notified_available"])
+
+    def test_unavailable_check_rearms_for_a_future_available_transition(self):
+        state = {"notified_available": True}
+        self.assertFalse(should_send_notification("unavailable", state))
+        self.assertFalse(state["notified_available"])
+        self.assertTrue(should_send_notification("available", state))
 
 
 if __name__ == "__main__":
