@@ -21,6 +21,17 @@
       "message": "Target product was not found in Costco's current catalog",
       "price": null,
       "notification": "not_sent"
+    },
+    {
+      "checked_at_utc": "2026-12-25T17:30:36Z",
+      "checked_at_taipei": "2026-12-26T01:30:36+08:00",
+      "product_code": "1935078",
+      "product_name": "酒瓶造型貓抓柱",
+      "product_url": "https://www.costco.com.tw/p/1935078",
+      "status": "unknown",
+      "message": "Target product was not found in Costco's current catalog",
+      "price": null,
+      "notification": "not_sent"
     }
   ]
 }
