@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174f36">
+    <meta name="description" content="每日兩次檢查 Costco Taiwan 酒瓶造型貓抓柱商品狀態。">
+    <title>Costco 貓抓柱到貨監測</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Costco 商品監測首頁">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>商品到貨監測</span>
+        </a>
+        <span class="schedule">每日 08:00・20:00（台灣時間）</span>
+      </header>
+
+      <section class="hero" aria-labelledby="product-title">
+        <p class="eyebrow">COSTCO TAIWAN · ITEM #1935078</p>
+        <h1 id="product-title">酒瓶造型貓抓柱</h1>
+        <p class="intro">自動追蹤 Costco Taiwan 商品狀態，有貨時可透過電子郵件收到通知。</p>
+
+        <article class="status-card" aria-live="polite">
+          <div class="status-heading">
+            <div>
+              <p class="eyebrow">最新檢查結果</p>
+              <h2 id="status-label">讀取中…</h2>
+            </div>
+            <span id="status-dot" class="status-dot unknown" aria-hidden="true"></span>
+          </div>
+          <p id="status-message" class="status-message">正在讀取最近一次檢查。</p>
+          <div class="status-meta">
+            <span>檢查時間</span>
+            <time id="checked-at">—</time>
+          </div>
+          <div id="price-row" class="status-meta hidden">
+            <span>商品價格</span>
+            <span id="price"></span>
+          </div>
+          <a class="product-link" href="https://www.costco.com.tw/p/1935078" target="_blank" rel="noreferrer">
+            前往 Costco 商品頁 <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MONITOR LOG</p>
+            <h2 id="history-title">檢查紀錄</h2>
+          </div>
+          <span id="record-count" class="record-count">0 筆紀錄</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">檢查時間</th><th scope="col">結果</th><th scope="col">說明</th></tr>
+            </thead>
+            <tbody id="history-rows">
+              <tr><td colspan="3" class="empty-state">尚無檢查紀錄。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">頁面由 GitHub Actions 每日自動更新兩次。若 Costco 商品頁無法確認商品狀態，會顯示「待確認」，不會誤報有貨。</p>
+      </section>
+
+      <footer>
+        <span>非 Costco 官方網站，商品資訊以 Costco 網站為準。</span>
+        <a href="https://github.com/IEC-Somi/costco-cat-scratcher-monitor">GitHub 專案</a>
+      </footer>
+    </main>
+  </body>
+</html>

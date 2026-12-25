@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1b2822;
+  background: #f4f6f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; }
+.page { width: min(100% - 40px, 960px); margin: 0 auto; }
+.topbar { min-height: 76px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e7e1; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: #fff; background: #17643e; font-weight: 800; }
+.schedule, .record-count { color: #66756b; font-size: 12px; }
+.hero { padding: 64px 0 50px; }
+.eyebrow { margin: 0 0 10px; color: #63806c; font-size: 10px; font-weight: 750; letter-spacing: .14em; }
+h1 { margin: 0; font-size: clamp(32px, 6vw, 48px); letter-spacing: -.045em; line-height: 1.15; }
+.intro { max-width: 600px; margin: 16px 0 30px; color: #66756b; font-size: 15px; line-height: 1.7; }
+.status-card { max-width: 620px; padding: 26px 28px 24px; border: 1px solid #dce5de; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px #1a3b2510; }
+.status-heading { display: flex; align-items: center; justify-content: space-between; }
+.status-heading .eyebrow { margin-bottom: 7px; }
+h2 { margin: 0; font-size: 22px; letter-spacing: -.025em; }
+.status-dot { width: 12px; height: 12px; margin-right: 3px; border-radius: 50%; background: #aab4ad; box-shadow: 0 0 0 5px #eef1ee; }
+.status-dot.available { background: #16814b; box-shadow: 0 0 0 5px #e6f3e9; }
+.status-dot.unavailable { background: #a24a3d; box-shadow: 0 0 0 5px #f7ecea; }
+.status-dot.unknown { background: #b27b26; box-shadow: 0 0 0 5px #f8f0e3; }
+.status-message { margin: 16px 0 22px; color: #536258; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.status-meta { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #edf0ed; color: #748078; font-size: 12px; }
+.status-meta time, .status-meta span:last-child { color: #35443a; font-weight: 600; text-align: right; }
+.product-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: #17643e; font-size: 13px; font-weight: 700; text-decoration: none; }
+.product-link:hover, footer a:hover { text-decoration: underline; }
+.history-section { padding: 0 0 56px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; padding-bottom: 16px; }
+.section-heading h2 { font-size: 21px; }
+.table-wrap { overflow-x: auto; border: 1px solid #dce5de; border-radius: 12px; background: #fff; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 14px 18px; border-bottom: 1px solid #edf0ed; font-size: 13px; vertical-align: top; }
+th { color: #718077; background: #fafbfa; font-size: 11px; font-weight: 650; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { width: 210px; white-space: nowrap; color: #46544a; font-variant-numeric: tabular-nums; }
+.result { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-weight: 650; }
+.result::before { width: 7px; height: 7px; border-radius: 50%; background: #aab4ad; content: ""; }
+.result.available { color: #17643e; }
+.result.available::before { background: #16814b; }
+.result.unavailable { color: #98443b; }
+.result.unavailable::before { background: #a24a3d; }
+.result.unknown { color: #90631e; }
+.result.unknown::before { background: #b27b26; }
+.message-cell { color: #6e7a71; line-height: 1.5; overflow-wrap: anywhere; }
+.empty-state { padding: 28px; color: #7a857d; text-align: center; }
+.footnote { margin: 14px 0 0; color: #78847b; font-size: 11px; line-height: 1.6; }
+footer { display: flex; justify-content: space-between; gap: 12px; padding: 19px 0 25px; border-top: 1px solid #e0e7e1; color: #7b867e; font-size: 11px; }
+footer a { color: #52675a; text-decoration: none; }
+.hidden { display: none; }
+
+@media (max-width: 600px) {
+  .page { width: min(100% - 28px, 960px); }
+  .topbar { min-height: 64px; }
+  .schedule { max-width: 145px; text-align: right; line-height: 1.5; }
+  .hero { padding: 48px 0 42px; }
+  .status-card { padding: 22px 20px; }
+  th, td { padding: 12px 11px; }
+  td:first-child { width: auto; white-space: normal; }
+  footer { flex-direction: column; }
+}
